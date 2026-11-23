@@ -1,0 +1,518 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TYPE STUDIO</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Playfair+Display:wght@400;700&family=Space+Mono&family=Roboto:wght@400;700&family=Oswald:wght@400;700&family=Pacifico&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #101014;
+    color: white;
+    font-family: Inter, sans-serif;
+}
+
+header {
+    height: 75px;
+    padding: 0 7%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid #292930;
+}
+
+.logo {
+    font-size: 23px;
+    font-weight: 900;
+    letter-spacing: -1.5px;
+}
+
+.logo span {
+    color: #a78bfa;
+}
+
+.header-right {
+    color: #999;
+    font-size: 12px;
+    letter-spacing: 2px;
+}
+
+main {
+    max-width: 1250px;
+    margin: auto;
+    padding: 65px 25px;
+}
+
+.heading {
+    margin-bottom: 35px;
+}
+
+.heading h1 {
+    font-size: 42px;
+    letter-spacing: -2px;
+}
+
+.heading p {
+    color: #888;
+    margin-top: 10px;
+}
+
+.workspace {
+    display: grid;
+    grid-template-columns: 1fr 330px;
+    gap: 25px;
+}
+
+.preview {
+    background: #f4f0e8;
+    color: #171717;
+    border-radius: 15px;
+    min-height: 430px;
+    padding: 35px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.preview-top {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: #777;
+}
+
+#sample {
+    font-family: Inter, sans-serif;
+    font-size: 65px;
+    font-weight: 800;
+    letter-spacing: -3px;
+    text-align: center;
+    overflow-wrap: anywhere;
+    outline: none;
+    width: 100%;
+}
+
+.preview-bottom {
+    display: flex;
+    justify-content: space-between;
+    color: #777;
+    font-size: 11px;
+    letter-spacing: 1px;
+}
+
+.panel {
+    background: #1b1b22;
+    border: 1px solid #303039;
+    padding: 23px;
+    border-radius: 15px;
+}
+
+.panel h2 {
+    font-size: 17px;
+    margin-bottom: 22px;
+}
+
+.control {
+    margin-bottom: 20px;
+}
+
+.control label {
+    display: block;
+    font-size: 12px;
+    color: #aaa;
+    margin-bottom: 9px;
+}
+
+input, select {
+    width: 100%;
+    background: #292932;
+    color: white;
+    border: 1px solid #41414c;
+    border-radius: 7px;
+    padding: 11px;
+    outline: none;
+}
+
+input[type="range"] {
+    padding: 0;
+    accent-color: #a78bfa;
+}
+
+input[type="color"] {
+    height: 42px;
+    cursor: pointer;
+}
+
+.buttons {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+button {
+    background: #292932;
+    border: 1px solid #41414c;
+    color: white;
+    padding: 10px 13px;
+    border-radius: 7px;
+    cursor: pointer;
+    transition: .2s;
+}
+
+button:hover {
+    background: #a78bfa;
+    color: #111;
+    border-color: #a78bfa;
+}
+
+.primary {
+    background: #a78bfa;
+    color: #111;
+    border: none;
+    font-weight: 800;
+    width: 100%;
+    padding: 14px;
+    margin-top: 5px;
+}
+
+.fonts {
+    margin-top: 35px;
+}
+
+.fonts h2 {
+    margin-bottom: 15px;
+}
+
+.font-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+}
+
+.font-card {
+    background: #1b1b22;
+    border: 1px solid #303039;
+    border-radius: 10px;
+    padding: 20px;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.font-card:hover {
+    border-color: #a78bfa;
+    transform: translateY(-3px);
+}
+
+.font-card p {
+    color: #999;
+    font-size: 11px;
+    margin-top: 8px;
+}
+
+.font-card strong {
+    font-size: 22px;
+}
+
+footer {
+    text-align: center;
+    padding: 35px;
+    color: #666;
+    font-size: 12px;
+}
+
+@media(max-width: 800px) {
+    .workspace {
+        grid-template-columns: 1fr;
+    }
+
+    #sample {
+        font-size: 45px;
+    }
+
+    .font-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .heading h1 {
+        font-size: 32px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">TYPE<span>STUDIO.</span></div>
+    <div class="header-right">CREATIVE TYPOGRAPHY</div>
+</header>
+
+<main>
+
+    <section class="heading">
+        <h1>Typography Studio.</h1>
+        <p>Create beautiful text designs. Experiment with fonts, colors and styles.</p>
+    </section>
+
+    <section class="workspace">
+
+        <div class="preview" id="preview">
+
+            <div class="preview-top">
+                <span>LIVE PREVIEW</span>
+                <span>01 / DESIGN</span>
+            </div>
+
+            <div id="sample" contenteditable="true">Make it bold.</div>
+
+            <div class="preview-bottom">
+                <span>YOUR CREATIVE SPACE</span>
+                <span>TYPE STUDIO © 2026</span>
+            </div>
+
+        </div>
+
+        <aside class="panel">
+
+            <h2>Customize</h2>
+
+            <div class="control">
+                <label>Your Text</label>
+                <input id="textInput" value="Make it bold." placeholder="Type something...">
+            </div>
+
+            <div class="control">
+                <label>Font Family</label>
+                <select id="font">
+                    <option value="Inter">Inter</option>
+                    <option value="Arial">Arial</option>
+                    <option value="Roboto">Roboto</option>
+                    <option value="Playfair Display">Playfair Display</option>
+                    <option value="Space Mono">Space Mono</option>
+                    <option value="Oswald">Oswald</option>
+                    <option value="Pacifico">Pacifico</option>
+                    <option value="Georgia">Georgia</option>
+                </select>
+            </div>
+
+            <div class="control">
+                <label>Font Size: <span id="sizeValue">65</span>px</label>
+                <input type="range" id="size" min="15" max="150" value="65">
+            </div>
+
+            <div class="control">
+                <label>Font Weight</label>
+                <select id="weight">
+                    <option value="400">Regular</option>
+                    <option value="500">Medium</option>
+                    <option value="700">Bold</option>
+                    <option value="800" selected>Extra Bold</option>
+                    <option value="900">Black</option>
+                </select>
+            </div>
+
+            <div class="control">
+                <label>Letter Spacing</label>
+                <input type="range" id="spacing" min="-10" max="20" value="-3">
+            </div>
+
+            <div class="control">
+                <label>Text Alignment</label>
+                <div class="buttons">
+                    <button onclick="setAlign('left')">Left</button>
+                    <button onclick="setAlign('center')">Center</button>
+                    <button onclick="setAlign('right')">Right</button>
+                </div>
+            </div>
+
+            <div class="control">
+                <label>Text Color</label>
+                <input type="color" id="color" value="#171717">
+            </div>
+
+            <div class="control">
+                <label>Background Color</label>
+                <input type="color" id="background" value="#f4f0e8">
+            </div>
+
+            <button class="primary" onclick="downloadDesign()">
+                DOWNLOAD DESIGN ↓
+            </button>
+
+            <button style="width:100%;margin-top:10px"
+                onclick="copyCSS()">
+                COPY CSS
+            </button>
+
+        </aside>
+
+    </section>
+
+    <section class="fonts">
+        <h2>Explore Fonts</h2>
+
+        <div class="font-grid">
+
+            <div class="font-card" onclick="changeFont('Inter')">
+                <strong style="font-family:Inter">Aa Bb</strong>
+                <p>INTER — MODERN</p>
+            </div>
+
+            <div class="font-card" onclick="changeFont('Playfair Display')">
+                <strong style="font-family:'Playfair Display'">Aa Bb</strong>
+                <p>PLAYFAIR — ELEGANT</p>
+            </div>
+
+            <div class="font-card" onclick="changeFont('Space Mono')">
+                <strong style="font-family:'Space Mono'">Aa Bb</strong>
+                <p>SPACE MONO — TECH</p>
+            </div>
+
+            <div class="font-card" onclick="changeFont('Oswald')">
+                <strong style="font-family:Oswald">Aa Bb</strong>
+                <p>OSWALD — BOLD</p>
+            </div>
+
+            <div class="font-card" onclick="changeFont('Pacifico')">
+                <strong style="font-family:Pacifico">Aa Bb</strong>
+                <p>PACIFICO — SCRIPT</p>
+            </div>
+
+            <div class="font-card" onclick="changeFont('Roboto')">
+                <strong style="font-family:Roboto">Aa Bb</strong>
+                <p>ROBOTO — CLEAN</p>
+            </div>
+
+        </div>
+    </section>
+
+</main>
+
+<footer>
+    TYPE STUDIO © 2026 — MADE FOR CREATORS.
+</footer>
+
+<script>
+
+const sample = document.getElementById("sample");
+const preview = document.getElementById("preview");
+
+function update() {
+    sample.style.fontFamily = document.getElementById("font").value;
+    sample.style.fontSize = document.getElementById("size").value + "px";
+    sample.style.fontWeight = document.getElementById("weight").value;
+    sample.style.letterSpacing = document.getElementById("spacing").value + "px";
+
+    sample.style.color = document.getElementById("color").value;
+    preview.style.background = document.getElementById("background").value;
+
+    document.getElementById("sizeValue").textContent =
+        document.getElementById("size").value;
+}
+
+document.querySelectorAll("input, select").forEach(element => {
+    element.addEventListener("input", () => {
+        if(element.id === "textInput") {
+            sample.textContent = element.value;
+        } else {
+            update();
+        }
+    });
+});
+
+function changeFont(name) {
+    document.getElementById("font").value = name;
+    update();
+}
+
+function setAlign(alignment) {
+    sample.style.textAlign = alignment;
+}
+
+function copyCSS() {
+    const css = `
+font-family: '${document.getElementById("font").value}';
+font-size: ${document.getElementById("size").value}px;
+font-weight: ${document.getElementById("weight").value};
+letter-spacing: ${document.getElementById("spacing").value}px;
+color: ${document.getElementById("color").value};
+background: ${document.getElementById("background").value};
+text-align: ${sample.style.textAlign || "center"};
+`;
+
+    navigator.clipboard.writeText(css).then(() => {
+        alert("CSS copied!");
+    }).catch(() => {
+        alert("Clipboard unavailable. Try opening this website in Chrome.");
+    });
+}
+
+function downloadDesign() {
+    const html = `
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>My Typography Design</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&family=Playfair+Display&family=Space+Mono&family=Oswald&family=Pacifico&family=Roboto&display=swap" rel="stylesheet">
+<style>
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: ${document.getElementById("background").value};
+}
+h1 {
+    font-family: '${document.getElementById("font").value}', sans-serif;
+    font-size: ${document.getElementById("size").value}px;
+    font-weight: ${document.getElementById("weight").value};
+    letter-spacing: ${document.getElementById("spacing").value}px;
+    color: ${document.getElementById("color").value};
+    text-align: ${sample.style.textAlign || "center"};
+    overflow-wrap: anywhere;
+    padding: 30px;
+}
+</style>
+</head>
+<body>
+<h1>${escapeHTML(sample.textContent)}</h1>
+</body>
+</html>`;
+
+    const blob = new Blob([html], {type: "text/html"});
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "my-typography-design.html";
+    a.click();
+    URL.revokeObjectURL(url);
+}
+
+function escapeHTML(text) {
+    return text.replace(/[&<>"']/g, char => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+    })[char]);
+}
+
+update();
+
+</script>
+
+</body>
+</html>
